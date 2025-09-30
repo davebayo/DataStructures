@@ -1,0 +1,27 @@
+Algorithm SumOfDistinctElements
+Input: Arrays A[1..n], B[1..m]
+Output: Integer sum
+
+Begin
+    sum := 0
+
+    // Step 1: Check elements in A not in B
+    For i from 1 to n do
+        found := false
+        For j from 1 to m do
+            If A[i] = B[j] then
+                found := true
+        If found = false then
+            sum := sum + A[i]
+
+    // Step 2: Check elements in B not in A
+    For i from 1 to m do
+        found := false
+        For j from 1 to n do
+            If B[i] = A[j] then
+                found := true
+        If found = false then
+            sum := sum + B[i]
+
+    Write("Sum of distinct elements is ", sum)
+End

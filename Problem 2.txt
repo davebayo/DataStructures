@@ -1,0 +1,60 @@
+-> Procedure Function
+---------------------
+
+Procedure dot_product(v1, v2, n, ps)
+Input: Arrays v1[1..n], v2[1..n]
+Output: ps (dot product)
+
+Begin
+    ps := 0
+    For i from 1 to n do
+        ps := ps + v1[i] * v2[i]
+End
+-----------------------------------
+-> Algorithm to check Orthogonality
+-----------------------------------
+
+Input: Integer p (number of pairs), Arrays V1[p][1..n], V2[p][1..n]
+Output: Message for each pair
+
+Begin
+    For i from 1 to p do
+        Declare ps as Real
+        Call dot_product(V1[i], V2[i], n, ps)
+
+        If ps = 0 then
+            Write("Pair ", i, " is orthogonal")
+        Else
+            Write("Pair ", i, " is not orthogonal")
+End
+
+-------------------
+-> Function Version
+-------------------
+Function dot_product(v1, v2, n): Real
+Begin
+    ps := 0
+    For i from 1 to n do
+        ps := ps + v1[i] * v2[i]
+    Return ps
+End
+
+------------------------------------
+-> Modified Algorithm Using Function
+------------------------------------
+
+Algorithm CheckOrthogonality
+Input: Integer p, Arrays V1[p][1..n], V2[p][1..n]
+Output: Message for each pair
+
+Begin
+    For i from 1 to p do
+        ps := dot_product(V1[i], V2[i], n)
+
+        If ps = 0 then
+            Write("Pair ", i, " is orthogonal")
+        Else
+            Write("Pair ", i, " is not orthogonal")
+End
+
+
